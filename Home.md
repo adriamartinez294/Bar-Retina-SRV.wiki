@@ -4,11 +4,11 @@ The `barretina2` database is designed to manage orders in a restaurant environme
 
 ## Table: `BarRetina2`
 
-| **Campo**     | **Tipo de dato**       | **Descripción**                                                   |
+| **Name**     | **Data type**       | **Description**                                                   |
 | ------------- | ---------------------- | ----------------------------------------------------------------- |
-| `id`          | `INT`                  | Clave primaria. Se genera automáticamente (`AUTO_INCREMENT`).      |
-| `tableid`     | `INT`                  | El identificador de la mesa. Es un número entero.                  |
-| `waiter`      | `VARCHAR(255)`          | Nombre del camarero encargado de la orden.                         |
-| `orderid`     | `VARCHAR(255)`          | Identificador único de la orden.                                   |
-| `products`    | `VARCHAR(10000)`        | Lista de productos en la orden, separados por comas (ejemplo: "cocacola,fanta"). |
-| `state`       | `VARCHAR(255)`          | Estado actual de la orden (por ejemplo, 'pending', 'complete').    |
+| `id`          | `INT`                  | Primary key. It is generated automatically (`AUTO_INCREMENT`).      |
+| `tableid`     | `INT`                  | The table identifier. It is an integer.                  |
+| `waiter`      | `VARCHAR(255)`          | Name of the waiter in charge of the order.                         |
+| `orderid`     | `VARCHAR(255)`          | Unique identifier of the order.                                   |
+| `products`    | `VARCHAR(10000)`        | List of products in the order, separated by commas (Example: "cocacola, fanta"). |
+| `state`       | `VARCHAR(255)`          | Current status of the order (For example: 'pending', 'complete').    |
