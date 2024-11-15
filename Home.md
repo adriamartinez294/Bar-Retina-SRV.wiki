@@ -12,3 +12,5 @@ The `barretina2` database is designed to manage orders in a restaurant environme
 | `orderid`     | `VARCHAR(255)`          | Unique identifier of the order.                                   |
 | `products`    | `VARCHAR(10000)`        | List of products in the order, separated by commas (Example: "cocacola, fanta"). |
 | `state`       | `VARCHAR(255)`          | Current status of the order (For example: 'pending', 'complete').    |
+
+***
