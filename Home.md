@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS Command (
   hour VARCHAR(255) NOT NULL,                  -- The time the order was placed (HH format)
   day DATE NOT NULL                            -- The date the order was placed (YYYY-MM-DD format)
 );
-
+```
 ***
 
 ## Table: Command_details
