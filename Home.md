@@ -58,4 +58,10 @@ CREATE TABLE IF NOT EXISTS Command_details (
   PRIMARY KEY (id_command, id_products),      -- Composite primary key to uniquely identify each product in an order
   FOREIGN KEY (id_command) REFERENCES Command(id)  -- Foreign key linking this table to the Command table
 );
+```
+
+## Explanation of Relationships
+
+- **Command and Command_details**: The two tables are linked through the `id_command` field. Each order in the `Command` table can have multiple associated products in the `Command_details` table, allowing each order to contain one or more products.
+- **`id_command` in `Command_details`**: This field is a foreign key referencing the `id` from the `Command` table, ensuring that each product record in the `Command_details` table is associated with a valid order.
 
