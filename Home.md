@@ -31,3 +31,31 @@ CREATE TABLE IF NOT EXISTS Command (
   hour VARCHAR(255) NOT NULL,                  -- The time the order was placed (HH format)
   day DATE NOT NULL                            -- The date the order was placed (YYYY-MM-DD format)
 );
+
+***
+
+## Table: Command_details
+
+The `Command_details` table stores the details for each product within an order. This table includes information about each product's identifier, name, price, and the status of the product (whether it's pending, completed, etc.). It links back to the `Command` table via the `id_command` foreign key, which connects the products to the specific order.
+
+| **Name**        | **Data type**       | **Description**                                                   |
+| --------------- | ------------------- | ----------------------------------------------------------------- |
+| `id_command`    | `INT`               | Foreign key that references the `id` from the `Command` table. This links each product to its specific order. |
+| `id_products`   | `INT`               | Unique identifier for each product. This allows different products to be included in the same order. |
+| `product_name`  | `VARCHAR(10000)`     | Name of the product (e.g., 'Coca-Cola', 'Fanta', 'Beer').         |
+| `price`         | `DECIMAL(10, 2)`     | The price of the product, stored with two decimal places.        |
+| `state`         | `VARCHAR(255)`       | The state of the product in the order (e.g., 'pending', 'complete'). |
+
+### SQL to create the `Command_details` table:
+
+```sql
+CREATE TABLE IF NOT EXISTS Command_details (
+  id_command INT NOT NULL,                    -- Reference to the order ID in the Command table
+  id_products INT NOT NULL,                   -- Unique ID for each product
+  product_name VARCHAR(10000) NOT NULL,       -- Name of the product
+  price DECIMAL(10, 2) NOT NULL,              -- Price of the product
+  state VARCHAR(255) NOT NULL,                -- Status of the product in the order (e.g., "pending", "complete")
+  PRIMARY KEY (id_command, id_products),      -- Composite primary key to uniquely identify each product in an order
+  FOREIGN KEY (id_command) REFERENCES Command(id)  -- Foreign key linking this table to the Command table
+);
+
