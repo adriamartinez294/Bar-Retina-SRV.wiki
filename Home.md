@@ -12,7 +12,7 @@ The database contains two primary tables: `Command` and `Command_details`. These
 The database structure designed for `barretina2` is composed of two main tables: `Command` and `Command_details`. Below is a diagram that illustrates how they are related:
 
 <div align="center">
-    <img src="https://i.imgur.com/VJYjCcd.jpeg" alt="Color Palette" width="400>
+    <img src="https://i.imgur.com/VJYjCcd.jpeg" alt="Database Structure" width="400">
 </div>
 
 ### Why only two tables?
