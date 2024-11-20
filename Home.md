@@ -8,6 +8,11 @@ The database contains two primary tables: `Command` and `Command_details`. These
 
 ---
 
+## Structure
+
+
+---
+
 ## Table: `Command`
 
 The `Command` table is used to store general information about each order in the restaurant. This includes the order's identifier, the associated table, the waiter who took the order, the status of the order, and the timestamp (hour and day) when the order was placed.
