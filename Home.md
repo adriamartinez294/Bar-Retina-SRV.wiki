@@ -13,7 +13,18 @@ The database structure designed for `barretina2` is composed of two main tables:
 
 <div align="center">
     <img src="https://i.imgur.com/VJYjCcd.jpeg" alt="Color Palette" width="400>
-</div><br>
+</div>
+
+### Why only two tables?
+
+We have decided to implement only two tables because we consider that they are sufficient to guarantee the correct functioning of the application. The `Command` table manages the general information of each order, while `Command_details` manages the specific details of the products associated with each order. This structure is simple but effective, allowing for efficient data management.
+
+However, the design is scalable and additional tables can be added if new needs arise. For example:
+- **Waiters:** An additional table to manage waiters, where each one would have their username and password, allowing a personalized login and tracking system.
+- **Products:** An independent table to manage a centralized product catalog, making it easy to update prices or names without having to edit each order.
+- **Tables:** A table to better manage the layout and characteristics of the restaurant tables.
+
+The goal of this initial design is to maintain simplicity, without limiting the possibilities for expansion in the future.
 
 ---
 
