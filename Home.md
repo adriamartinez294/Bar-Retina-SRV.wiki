@@ -9,7 +9,7 @@ The database contains two primary tables: `Command` and `Command_details`. These
 ---
 
 ## Structure
-
+The database structure designed for `barretina2` is composed of two main tables: `Command` and `Command_details`. Below is a diagram that illustrates how they are related:
 
 ---
 
