@@ -13,7 +13,7 @@ The database structure designed for `barretina2` is composed of two main tables:
 
 <div align="center">
     <img src="https://i.imgur.com/VJYjCcd.jpeg" alt="Color Palette" width="400>
-</div>
+</div><br>
 
 ---
 
