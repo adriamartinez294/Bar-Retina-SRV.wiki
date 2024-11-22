@@ -28,7 +28,7 @@ The goal of this initial design is to maintain simplicity, without limiting the 
 
 ## Table: `Order`
 
-The `Command` table is used to store general information about each order in the restaurant. This includes the order's identifier, the associated table, the waiter who took the order, the status of the order, and the timestamp (hour and day) when the order was placed.
+The `Order` table is used to store general information about each order in the restaurant. This includes the order's identifier, the associated table, the waiter who took the order, the status of the order, and the timestamp (hour and day) when the order was placed.
 
 | **Name** 	| **Data type**   	| **Description**                                               	|
 | ------------- | ------------------- | ----------------------------------------------------------------- |
@@ -58,7 +58,7 @@ The `Order_details` table stores the details for each product within an order. T
 
 | **Name**    	| **Data type**   	| **Description**                                               	|
 | --------------- | ------------------- | ----------------------------------------------------------------- |
-| `id_order`	| `INT`           	| Foreign key that references the `id` from the `Command` table. This links each product to its specific order. |
+| `id_order`	| `INT`           	| Foreign key that references the `id` from the `Order` table. This links each product to its specific order. |
 | `id_products`   | `INT`           	| Unique identifier for each product. This allows different products to be included in the same order. |
 | `product_name`  | `VARCHAR(10000)` 	| Name of the product (e.g., 'Coca-Cola', 'Fanta', 'Beer').     	|
 | `price`     	| `DECIMAL(10, 2)` 	| The price of the product, stored with two decimal places.    	|
@@ -73,8 +73,8 @@ CREATE TABLE IF NOT EXISTS Order_details (
   product_name VARCHAR(10000) NOT NULL,   	-- Name of the product
   price DECIMAL(10, 2) NOT NULL,          	-- Price of the product
   state VARCHAR(255) NOT NULL,            	-- Status of the product in the order (e.g., "pending", "complete")
-  PRIMARY KEY (id_command, id_products),  	-- Composite primary key to uniquely identify each product in an order
-  FOREIGN KEY (id_command) REFERENCES Command(id)  -- Foreign key linking this table to the Command table
+  PRIMARY KEY (id_order, id_products),  	-- Composite primary key to uniquely identify each product in an order
+  FOREIGN KEY (id_order) REFERENCES Order(id)  -- Foreign key linking this table to the Order table
 );
 ```
 
