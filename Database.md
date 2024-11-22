@@ -7,7 +7,7 @@ The database contains two primary tables: `Command` and `Command_details`. These
 ---
 
 ## Structure
-The database structure designed for `barretina2` is composed of two main tables: `Command` and `Command_details`. Below is a diagram that illustrates how they are related:
+The database structure designed for `barretina2` is composed of two main tables: `Order` and `Order_details`. Below is a diagram that illustrates how they are related:
 
 <div align="center">
 	<img src="https://i.imgur.com/YK89RNr.jpeg" alt="Database Structure" width="400">
@@ -26,7 +26,7 @@ The goal of this initial design is to maintain simplicity, without limiting the 
 
 ---
 
-## Table: `Command`
+## Table: `Order`
 
 The `Command` table is used to store general information about each order in the restaurant. This includes the order's identifier, the associated table, the waiter who took the order, the status of the order, and the timestamp (hour and day) when the order was placed.
 
@@ -39,9 +39,9 @@ The `Command` table is used to store general information about each order in the
 | `hour`    	| `VARCHAR(255)`   	| The time when the order was placed, formatted as HH.        	|
 | `day`     	| `DATE`           	| The date when the order was placed, formatted as YYYY-MM-DD.  	|
 
-### SQL to create the `Command` table:
+### SQL to create the `Order` table:
 ```sql
-CREATE TABLE IF NOT EXISTS Command (
+CREATE TABLE IF NOT EXISTS Order (
   id INT AUTO_INCREMENT PRIMARY KEY,       	-- Unique identifier for each order
   tableid INT NOT NULL,                    	-- ID of the table where the order is placed
   waiter VARCHAR(255) NOT NULL,            	-- The waiter who took the order
@@ -52,23 +52,23 @@ CREATE TABLE IF NOT EXISTS Command (
 ```
 ***
 
-## Table: Command_details
+## Table: Order_details
 
-The `Command_details` table stores the details for each product within an order. This table includes information about each product's identifier, name, price, and the status of the product (whether it's pending, completed, etc.). It links back to the `Command` table via the `id_command` foreign key, which connects the products to the specific order.
+The `Order_details` table stores the details for each product within an order. This table includes information about each product's identifier, name, price, and the status of the product (whether it's pending, completed, etc.). It links back to the `Order` table via the `id_order` foreign key, which connects the products to the specific order.
 
 | **Name**    	| **Data type**   	| **Description**                                               	|
 | --------------- | ------------------- | ----------------------------------------------------------------- |
-| `id_command`	| `INT`           	| Foreign key that references the `id` from the `Command` table. This links each product to its specific order. |
+| `id_order`	| `INT`           	| Foreign key that references the `id` from the `Command` table. This links each product to its specific order. |
 | `id_products`   | `INT`           	| Unique identifier for each product. This allows different products to be included in the same order. |
 | `product_name`  | `VARCHAR(10000)` 	| Name of the product (e.g., 'Coca-Cola', 'Fanta', 'Beer').     	|
 | `price`     	| `DECIMAL(10, 2)` 	| The price of the product, stored with two decimal places.    	|
 | `state`     	| `VARCHAR(255)`   	| The state of the product in the order (e.g., 'pending', 'complete'). |
 
-### SQL to create the `Command_details` table:
+### SQL to create the `Order_details` table:
 
 ```sql
-CREATE TABLE IF NOT EXISTS Command_details (
-  id_command INT NOT NULL,                	-- Reference to the order ID in the Command table
+CREATE TABLE IF NOT EXISTS Order_details (
+  id_order INT NOT NULL,                	-- Reference to the order ID in the Order table
   id_products INT NOT NULL,               	-- Unique ID for each product
   product_name VARCHAR(10000) NOT NULL,   	-- Name of the product
   price DECIMAL(10, 2) NOT NULL,          	-- Price of the product
@@ -80,5 +80,5 @@ CREATE TABLE IF NOT EXISTS Command_details (
 
 ## Explanation of Relationships
 
-- **Command and Command_details**: The two tables are linked through the `id_command` field. Each order in the `Command` table can have multiple associated products in the `Command_details` table, allowing each order to contain one or more products.
-- **`id_command` in `Command_details`**: This field is a foreign key referencing the `id` from the `Command` table, ensuring that each product record in the `Command_details` table is associated with a valid order.
+- **Order and Order_details**: The two tables are linked through the `id_order` field. Each order in the `Order` table can have multiple associated products in the `Order_details` table, allowing each order to contain one or more products.
+- **`id_Order` in `Order_details`**: This field is a foreign key referencing the `id` from the `Order` table, ensuring that each product record in the `Order_details` table is associated with a valid order.
