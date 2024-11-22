@@ -2,7 +2,7 @@
 
 The `barretina2` database is designed to manage orders in a restaurant environment. Each order is associated with a table and a waiter, and includes a list of products and the order status. This database allows you to record and track customer orders efficiently, keeping everything organized and easily accessible.
 
-The database contains two primary tables: `Command` and `Command_details`. These tables work together to manage both the general order information and the specific products included in each order.
+The database contains two primary tables: `Order` and `Order_details`. These tables work together to manage both the general order information and the specific products included in each order.
 
 ---
 
