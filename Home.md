@@ -66,7 +66,7 @@ The Virtual POS system consists of several interconnected applications, includin
 - [Desktop Wireframes](https://github.com/Zonoik09/Bar-Retina-DESKTOP/wiki/Wireframes)
 - [Android Wireframes](https://github.com/Komart21/Bar-Retina-APP/wiki/Wireframes)
 - [ERPs](https://github.com/Zonoik09/Bar-Retina-DESKTOP/wiki/ERPs)
-- [MySQL Database](https://github.com/adriamartinez294/Bar-Retina-SRV/wiki)
+- [MySQL Database](https://github.com/adriamartinez294/Bar-Retina-SRV/wiki/Database)
 
 ---
 
